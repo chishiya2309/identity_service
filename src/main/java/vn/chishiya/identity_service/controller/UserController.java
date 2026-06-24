@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import vn.chishiya.identity_service.dto.request.UserUpdateRequest;
+import vn.chishiya.identity_service.dto.response.ApiResponse;
 
 
 @RestController
@@ -30,8 +31,11 @@ public class UserController {
     private UserService userService;
 
     @PostMapping
-    public User createUser(@RequestBody @Valid UserCreationRequest req) {
-        return userService.createUser(req);
+    public ApiResponse<User> createUser(@RequestBody @Valid UserCreationRequest req) {
+        ApiResponse<User> apiResponse = new ApiResponse<>();
+        apiResponse.setMessage("User created successfully!");
+        apiResponse.setResult(userService.createUser(req));
+        return apiResponse;
     }
 
     @GetMapping
