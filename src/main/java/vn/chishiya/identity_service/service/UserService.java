@@ -6,6 +6,8 @@ import org.springframework.stereotype.Service;
 import lombok.extern.slf4j.Slf4j;
 import vn.chishiya.identity_service.dto.request.UserCreationRequest;
 import vn.chishiya.identity_service.entity.User;
+import vn.chishiya.identity_service.exception.AppException;
+import vn.chishiya.identity_service.exception.ErrorCode;
 import vn.chishiya.identity_service.repository.UserRepository;
 import java.util.List;
 import vn.chishiya.identity_service.dto.request.UserUpdateRequest;
@@ -20,7 +22,7 @@ public class UserService {
         User user = new User();
 
         if (userRepository.existsByUsername(req.getUsername())) {
-            throw new RuntimeException("User existed.");
+            throw new AppException(ErrorCode.USER_EXISTED);
         }
         log.info("User existed");
 
